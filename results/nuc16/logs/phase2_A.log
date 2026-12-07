@@ -1,0 +1,267 @@
+[1/16] agent 0 P@CPU G@GPU ok=True 8.9s
+[2/16] agent 0 P@CPU G@GPU ok=True 6.8s
+[3/16] agent 0 P@CPU G@GPU ok=True 8.0s
+[4/16] agent 0 P@CPU G@GPU ok=True 8.2s
+[5/16] agent 0 P@CPU G@GPU ok=True 15.1s
+[6/16] agent 0 P@CPU G@GPU ok=True 13.9s
+[7/16] agent 0 P@CPU G@GPU ok=True 6.6s
+[8/16] agent 0 P@CPU G@GPU ok=True 2.8s
+[9/16] agent 0 P@CPU G@GPU ok=True 15.0s
+[10/16] agent 0 P@CPU G@GPU ok=True 6.8s
+[11/16] agent 0 P@CPU G@GPU ok=True 13.8s
+[12/16] agent 0 P@CPU G@GPU ok=True 13.8s
+[13/16] agent 0 P@CPU G@GPU ok=True 8.2s
+[14/16] agent 0 P@CPU G@GPU ok=True 7.0s
+[15/16] agent 0 P@CPU G@GPU ok=True 8.0s
+[16/16] agent 0 P@CPU G@GPU ok=True 13.8s
+[dev-fix-gGPU-pCPU-a1] 16/16 steps ok, wall 156.8s, 0.102 steps/s, placements {'P@CPU/G@GPU': 16} -> results/nuc16/phase2/dev-fix-gGPU-pCPU-a1__pipeline
+[1/16] agent 0 P@GPU G@GPU ok=True 3.2s
+[2/16] agent 0 P@GPU G@GPU ok=True 1.9s
+[3/16] agent 0 P@GPU G@GPU ok=True 3.0s
+[4/16] agent 0 P@GPU G@GPU ok=True 3.2s
+[5/16] agent 0 P@GPU G@GPU ok=True 3.6s
+[6/16] agent 0 P@GPU G@GPU ok=True 2.5s
+[7/16] agent 0 P@GPU G@GPU ok=True 1.7s
+[8/16] agent 0 P@GPU G@GPU ok=True 1.7s
+[9/16] agent 0 P@GPU G@GPU ok=True 3.5s
+[10/16] agent 0 P@GPU G@GPU ok=True 1.9s
+[11/16] agent 0 P@GPU G@GPU ok=True 2.4s
+[12/16] agent 0 P@GPU G@GPU ok=True 2.2s
+[13/16] agent 0 P@GPU G@GPU ok=True 3.0s
+[14/16] agent 0 P@GPU G@GPU ok=True 2.0s
+[15/16] agent 0 P@GPU G@GPU ok=True 3.1s
+[16/16] agent 0 P@GPU G@GPU ok=True 2.4s
+[dev-fix-gGPU-pGPU-a1] 16/16 steps ok, wall 41.2s, 0.388 steps/s, placements {'P@GPU/G@GPU': 16} -> results/nuc16/phase2/dev-fix-gGPU-pGPU-a1__pipeline
+[1/16] agent 0 P@NPU G@GPU ok=True 11.7s
+[2/16] agent 0 P@NPU G@GPU ok=True 10.0s
+[3/16] agent 0 P@NPU G@GPU ok=True 12.5s
+[4/16] agent 0 P@NPU G@GPU ok=True 14.2s
+[5/16] agent 0 P@NPU G@GPU ok=True 17.1s
+[6/16] agent 0 P@NPU G@GPU ok=True 14.8s
+[7/16] agent 0 P@NPU G@GPU ok=True 10.8s
+[8/16] agent 0 P@NPU G@GPU ok=True 11.1s
+[9/16] agent 0 P@NPU G@GPU ok=True 16.7s
+[10/16] agent 0 P@NPU G@GPU ok=True 14.5s
+[11/16] agent 0 P@NPU G@GPU ok=True 14.2s
+[12/16] agent 0 P@NPU G@GPU ok=True 13.1s
+[13/16] agent 0 P@NPU G@GPU ok=True 20.0s
+[14/16] agent 0 P@NPU G@GPU ok=True 13.1s
+[15/16] agent 0 P@NPU G@GPU ok=True 11.7s
+[16/16] agent 0 P@NPU G@GPU ok=True 13.2s
+[dev-fix-gGPU-pNPU-a1] 16/16 steps ok, wall 218.6s, 0.073 steps/s, placements {'P@NPU/G@GPU': 16} -> results/nuc16/phase2/dev-fix-gGPU-pNPU-a1__pipeline
+[1/16] agent 0 P@CPU G@CPU ok=True 19.3s
+[2/16] agent 0 P@CPU G@CPU ok=True 11.1s
+[3/16] agent 0 P@CPU G@CPU ok=True 17.0s
+[4/16] agent 0 P@CPU G@CPU ok=True 16.8s
+[5/16] agent 0 P@CPU G@CPU ok=True 23.9s
+[6/16] agent 0 P@CPU G@CPU ok=True 18.2s
+[7/16] agent 0 P@CPU G@CPU ok=True 10.8s
+[8/16] agent 0 P@CPU G@CPU ok=True 7.1s
+[9/16] agent 0 P@CPU G@CPU ok=True 23.8s
+[10/16] agent 0 P@CPU G@CPU ok=True 11.3s
+[11/16] agent 0 P@CPU G@CPU ok=True 18.2s
+[12/16] agent 0 P@CPU G@CPU ok=True 18.0s
+[13/16] agent 0 P@CPU G@CPU ok=True 16.8s
+[14/16] agent 0 P@CPU G@CPU ok=True 11.4s
+[15/16] agent 0 P@CPU G@CPU ok=True 16.7s
+[16/16] agent 0 P@CPU G@CPU ok=True 18.1s
+[dev-fix-gCPU-pCPU-a1] 16/16 steps ok, wall 258.4s, 0.062 steps/s, placements {'P@CPU/G@CPU': 16} -> results/nuc16/phase2/dev-fix-gCPU-pCPU-a1__pipeline
+[1/16] agent 0 P@GPU G@CPU ok=True 11.9s
+[2/16] agent 0 P@GPU G@CPU ok=True 6.3s
+[3/16] agent 0 P@GPU G@CPU ok=True 11.9s
+[4/16] agent 0 P@GPU G@CPU ok=True 11.8s
+[5/16] agent 0 P@GPU G@CPU ok=True 12.4s
+[6/16] agent 0 P@GPU G@CPU ok=True 6.7s
+[7/16] agent 0 P@GPU G@CPU ok=True 5.9s
+[8/16] agent 0 P@GPU G@CPU ok=True 6.0s
+[9/16] agent 0 P@GPU G@CPU ok=True 12.4s
+[10/16] agent 0 P@GPU G@CPU ok=True 6.2s
+[11/16] agent 0 P@GPU G@CPU ok=True 6.7s
+[12/16] agent 0 P@GPU G@CPU ok=True 6.5s
+[13/16] agent 0 P@GPU G@CPU ok=True 11.7s
+[14/16] agent 0 P@GPU G@CPU ok=True 6.4s
+[15/16] agent 0 P@GPU G@CPU ok=True 11.9s
+[16/16] agent 0 P@GPU G@CPU ok=True 6.7s
+[dev-fix-gCPU-pGPU-a1] 16/16 steps ok, wall 141.3s, 0.113 steps/s, placements {'P@GPU/G@CPU': 16} -> results/nuc16/phase2/dev-fix-gCPU-pGPU-a1__pipeline
+[1/16] agent 0 P@NPU G@CPU ok=True 20.2s
+[2/16] agent 0 P@NPU G@CPU ok=True 14.3s
+[3/16] agent 0 P@NPU G@CPU ok=True 21.6s
+[4/16] agent 0 P@NPU G@CPU ok=True 22.8s
+[5/16] agent 0 P@NPU G@CPU ok=True 25.6s
+[6/16] agent 0 P@NPU G@CPU ok=True 19.0s
+[7/16] agent 0 P@NPU G@CPU ok=True 15.0s
+[8/16] agent 0 P@NPU G@CPU ok=True 15.3s
+[9/16] agent 0 P@NPU G@CPU ok=True 25.6s
+[10/16] agent 0 P@NPU G@CPU ok=True 18.8s
+[11/16] agent 0 P@NPU G@CPU ok=True 18.6s
+[12/16] agent 0 P@NPU G@CPU ok=True 17.5s
+[13/16] agent 0 P@NPU G@CPU ok=True 28.7s
+[14/16] agent 0 P@NPU G@CPU ok=True 17.4s
+[15/16] agent 0 P@NPU G@CPU ok=True 20.4s
+[16/16] agent 0 P@NPU G@CPU ok=True 17.5s
+[dev-fix-gCPU-pNPU-a1] 16/16 steps ok, wall 318.4s, 0.050 steps/s, placements {'P@NPU/G@CPU': 16} -> results/nuc16/phase2/dev-fix-gCPU-pNPU-a1__pipeline
+[1/24] agent 1 P@CPU G@GPU ok=True 6.9s
+[2/24] agent 0 P@CPU G@GPU ok=True 13.8s
+[3/24] agent 1 P@CPU G@GPU ok=True 12.4s
+[4/24] agent 0 P@CPU G@GPU ok=True 11.7s
+[5/24] agent 1 P@CPU G@GPU ok=True 19.1s
+[6/24] agent 0 P@CPU G@GPU ok=True 24.6s
+[7/24] agent 1 P@CPU G@GPU ok=True 17.1s
+[8/24] agent 0 P@CPU G@GPU ok=True 7.3s
+[9/24] agent 1 P@CPU G@GPU ok=True 15.8s
+[10/24] agent 0 P@CPU G@GPU ok=True 18.6s
+[11/24] agent 1 P@CPU G@GPU ok=True 17.4s
+[12/24] agent 0 P@CPU G@GPU ok=True 25.6s
+[13/24] agent 1 P@CPU G@GPU ok=True 20.1s
+[14/24] agent 0 P@CPU G@GPU ok=True 11.9s
+[15/24] agent 1 P@CPU G@GPU ok=True 11.6s
+[16/24] agent 0 P@CPU G@GPU ok=True 18.4s
+[17/24] agent 1 P@CPU G@GPU ok=True 18.5s
+[18/24] agent 0 P@CPU G@GPU ok=True 9.3s
+[19/24] agent 1 P@CPU G@GPU ok=True 3.4s
+[20/24] agent 0 P@CPU G@GPU ok=True 15.1s
+[21/24] agent 1 P@CPU G@GPU ok=True 25.4s
+[22/24] agent 0 P@CPU G@GPU ok=True 18.6s
+[23/24] agent 1 P@CPU G@GPU ok=True 18.7s
+[24/24] agent 0 P@CPU G@GPU ok=True 25.1s
+[dev-fix-gGPU-pCPU-a2] 24/24 steps ok, wall 200.0s, 0.120 steps/s, placements {'P@CPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pCPU-a2__pipeline
+[1/24] agent 1 P@GPU G@GPU ok=True 2.7s
+[2/24] agent 0 P@GPU G@GPU ok=True 6.0s
+[3/24] agent 1 P@GPU G@GPU ok=True 6.4s
+[4/24] agent 0 P@GPU G@GPU ok=True 7.1s
+[5/24] agent 1 P@GPU G@GPU ok=True 7.9s
+[6/24] agent 0 P@GPU G@GPU ok=True 5.9s
+[7/24] agent 1 P@GPU G@GPU ok=True 3.5s
+[8/24] agent 0 P@GPU G@GPU ok=True 3.8s
+[9/24] agent 1 P@GPU G@GPU ok=True 5.6s
+[10/24] agent 0 P@GPU G@GPU ok=True 5.5s
+[11/24] agent 1 P@GPU G@GPU ok=True 4.7s
+[12/24] agent 0 P@GPU G@GPU ok=True 4.5s
+[13/24] agent 1 P@GPU G@GPU ok=True 5.2s
+[14/24] agent 0 P@GPU G@GPU ok=True 5.1s
+[15/24] agent 1 P@GPU G@GPU ok=True 5.7s
+[16/24] agent 0 P@GPU G@GPU ok=True 5.7s
+[17/24] agent 1 P@GPU G@GPU ok=True 4.7s
+[18/24] agent 0 P@GPU G@GPU ok=True 5.6s
+[19/24] agent 1 P@GPU G@GPU ok=True 4.7s
+[20/24] agent 0 P@GPU G@GPU ok=True 6.1s
+[21/24] agent 1 P@GPU G@GPU ok=True 6.0s
+[22/24] agent 0 P@GPU G@GPU ok=True 5.8s
+[23/24] agent 1 P@GPU G@GPU ok=True 6.2s
+[24/24] agent 0 P@GPU G@GPU ok=True 4.8s
+[dev-fix-gGPU-pGPU-a2] 24/24 steps ok, wall 65.7s, 0.366 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pGPU-a2__pipeline
+[1/24] agent 1 P@NPU G@GPU ok=True 10.6s
+[2/24] agent 0 P@NPU G@GPU ok=True 21.3s
+[3/24] agent 1 P@NPU G@GPU ok=True 21.1s
+[4/24] agent 0 P@NPU G@GPU ok=True 23.2s
+[5/24] agent 1 P@NPU G@GPU ok=True 27.6s
+[6/24] agent 0 P@NPU G@GPU ok=True 27.6s
+[7/24] agent 1 P@NPU G@GPU ok=True 22.4s
+[8/24] agent 0 P@NPU G@GPU ok=True 20.1s
+[9/24] agent 1 P@NPU G@GPU ok=True 26.3s
+[10/24] agent 0 P@NPU G@GPU ok=True 28.4s
+[11/24] agent 1 P@NPU G@GPU ok=True 25.7s
+[12/24] agent 0 P@NPU G@GPU ok=True 25.4s
+[13/24] agent 1 P@NPU G@GPU ok=True 31.7s
+[14/24] agent 0 P@NPU G@GPU ok=True 30.5s
+[15/24] agent 1 P@NPU G@GPU ok=True 21.9s
+[16/24] agent 0 P@NPU G@GPU ok=True 22.1s
+[17/24] agent 1 P@NPU G@GPU ok=True 23.5s
+[18/24] agent 0 P@NPU G@GPU ok=True 24.9s
+[19/24] agent 1 P@NPU G@GPU ok=True 20.6s
+[20/24] agent 0 P@NPU G@GPU ok=True 20.2s
+[21/24] agent 1 P@NPU G@GPU ok=True 23.4s
+[22/24] agent 0 P@NPU G@GPU ok=True 25.6s
+[23/24] agent 1 P@NPU G@GPU ok=True 23.8s
+[24/24] agent 0 P@NPU G@GPU ok=True 23.9s
+[dev-fix-gGPU-pNPU-a2] 24/24 steps ok, wall 293.0s, 0.082 steps/s, placements {'P@NPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pNPU-a2__pipeline
+[1/24] agent 1 P@CPU G@GPU ok=True 7.0s
+[2/24] agent 3 P@CPU G@GPU ok=True 14.1s
+[3/24] agent 0 P@CPU G@GPU ok=True 19.9s
+[4/24] agent 2 P@CPU G@GPU ok=True 25.3s
+[5/24] agent 1 P@CPU G@GPU ok=True 31.4s
+[6/24] agent 3 P@CPU G@GPU ok=True 36.0s
+[7/24] agent 0 P@CPU G@GPU ok=True 35.7s
+[8/24] agent 2 P@CPU G@GPU ok=True 32.2s
+[9/24] agent 1 P@CPU G@GPU ok=True 32.9s
+[10/24] agent 3 P@CPU G@GPU ok=True 26.0s
+[11/24] agent 0 P@CPU G@GPU ok=True 33.2s
+[12/24] agent 2 P@CPU G@GPU ok=True 44.0s
+[13/24] agent 1 P@CPU G@GPU ok=True 37.2s
+[14/24] agent 3 P@CPU G@GPU ok=True 37.2s
+[15/24] agent 0 P@CPU G@GPU ok=True 31.4s
+[16/24] agent 2 P@CPU G@GPU ok=True 30.2s
+[17/24] agent 1 P@CPU G@GPU ok=True 30.1s
+[18/24] agent 3 P@CPU G@GPU ok=True 27.7s
+[19/24] agent 0 P@CPU G@GPU ok=True 21.9s
+[20/24] agent 2 P@CPU G@GPU ok=True 24.0s
+[21/24] agent 1 P@CPU G@GPU ok=True 28.5s
+[22/24] agent 3 P@CPU G@GPU ok=True 33.1s
+[23/24] agent 0 P@CPU G@GPU ok=True 43.7s
+[24/24] agent 2 P@CPU G@GPU ok=True 43.7s
+[dev-fix-gGPU-pCPU-a4] 24/24 steps ok, wall 199.4s, 0.120 steps/s, placements {'P@CPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pCPU-a4__pipeline
+[1/24] agent 1 P@GPU G@GPU ok=True 3.2s
+[2/24] agent 3 P@GPU G@GPU ok=True 8.5s
+[3/24] agent 0 P@GPU G@GPU ok=True 12.4s
+[4/24] agent 2 P@GPU G@GPU ok=True 15.4s
+[5/24] agent 1 P@GPU G@GPU ok=True 15.0s
+[6/24] agent 3 P@GPU G@GPU ok=True 12.2s
+[7/24] agent 0 P@GPU G@GPU ok=True 10.2s
+[8/24] agent 2 P@GPU G@GPU ok=True 9.5s
+[9/24] agent 1 P@GPU G@GPU ok=True 10.4s
+[10/24] agent 3 P@GPU G@GPU ok=True 9.9s
+[11/24] agent 0 P@GPU G@GPU ok=True 10.0s
+[12/24] agent 2 P@GPU G@GPU ok=True 9.5s
+[13/24] agent 1 P@GPU G@GPU ok=True 9.5s
+[14/24] agent 3 P@GPU G@GPU ok=True 9.4s
+[15/24] agent 0 P@GPU G@GPU ok=True 10.4s
+[16/24] agent 2 P@GPU G@GPU ok=True 10.2s
+[17/24] agent 1 P@GPU G@GPU ok=True 10.1s
+[18/24] agent 3 P@GPU G@GPU ok=True 12.0s
+[19/24] agent 0 P@GPU G@GPU ok=True 10.9s
+[20/24] agent 2 P@GPU G@GPU ok=True 13.1s
+[21/24] agent 1 P@GPU G@GPU ok=True 11.6s
+[22/24] agent 3 P@GPU G@GPU ok=True 10.5s
+[23/24] agent 0 P@GPU G@GPU ok=True 9.8s
+[24/24] agent 2 P@GPU G@GPU ok=True 8.2s
+[dev-fix-gGPU-pGPU-a4] 24/24 steps ok, wall 65.9s, 0.364 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pGPU-a4__pipeline
+[1/24] agent 1 P@NPU G@GPU ok=True 10.6s
+[2/24] agent 3 P@NPU G@GPU ok=True 24.4s
+[3/24] agent 0 P@NPU G@GPU ok=True 33.7s
+[4/24] agent 2 P@NPU G@GPU ok=True 44.1s
+[5/24] agent 1 P@NPU G@GPU ok=True 48.8s
+[6/24] agent 3 P@NPU G@GPU ok=True 47.8s
+[7/24] agent 0 P@NPU G@GPU ok=True 48.2s
+[8/24] agent 2 P@NPU G@GPU ok=True 48.2s
+[9/24] agent 1 P@NPU G@GPU ok=True 48.8s
+[10/24] agent 3 P@NPU G@GPU ok=True 48.5s
+[11/24] agent 0 P@NPU G@GPU ok=True 52.1s
+[12/24] agent 2 P@NPU G@GPU ok=True 54.0s
+[13/24] agent 1 P@NPU G@GPU ok=True 57.6s
+[14/24] agent 3 P@NPU G@GPU ok=True 56.1s
+[15/24] agent 0 P@NPU G@GPU ok=True 53.8s
+[16/24] agent 2 P@NPU G@GPU ok=True 52.7s
+[17/24] agent 1 P@NPU G@GPU ok=True 45.6s
+[18/24] agent 3 P@NPU G@GPU ok=True 47.1s
+[19/24] agent 0 P@NPU G@GPU ok=True 44.3s
+[20/24] agent 2 P@NPU G@GPU ok=True 45.2s
+[21/24] agent 1 P@NPU G@GPU ok=True 44.1s
+[22/24] agent 3 P@NPU G@GPU ok=True 45.9s
+[23/24] agent 0 P@NPU G@GPU ok=True 47.3s
+[24/24] agent 2 P@NPU G@GPU ok=True 49.7s
+[dev-fix-gGPU-pNPU-a4] 24/24 steps ok, wall 293.8s, 0.082 steps/s, placements {'P@NPU/G@GPU': 24} -> results/nuc16/phase2/dev-fix-gGPU-pNPU-a4__pipeline
+| label | stage | acc_all | acc_strict | box_output_rate | decode_tps_p50 | energy_j_per_req | failed | first_s | gpu_mem_max_mb | grounding_mean_s | median_dist_px | n | pass_std_s | planner_mean_s | preprocess_mean_s | rss_max_mb | throughput_rps | ttft_p50_s | unparsed_rate | warm_mean_s | warm_p50_s | warm_p95_s |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dev-fix-gCPU-pCPU-a1 | pipeline | 0.625 | 0.188 | 0.812 | nan |  | 0 | 19.3 |  | 7.62 | 163 | 16 | nan | 8.24 | 0.0728 | 1.22e+04 | 0.0619 | 4.8 | 0 | 15.9 | 16.8 | 23.8 |
+| dev-fix-gCPU-pGPU-a1 | pipeline | 0.625 | 0.188 | 0.812 | nan |  | 0 | 11.9 |  | 7.63 | 163 | 16 | nan | 0.927 | 0.0739 | 1.22e+04 | 0.113 | 4.81 | 0 | 8.63 | 6.7 | 12.4 |
+| dev-fix-gCPU-pNPU-a1 | pipeline | 0.625 | 0.188 | 0.812 | nan |  | 0 | 20.2 |  | 7.62 | 163 | 16 | nan | 12.2 | 0.0719 | 1.22e+04 | 0.0503 | 4.78 | 0 | 19.9 | 18.8 | 26.6 |
+| dev-fix-gGPU-pCPU-a1 | pipeline | 0.688 | 0.125 | 0.812 | nan |  | 0 | 8.91 |  | 1.57 | 73.3 | 16 | nan | 8.22 | 0.073 | 7.17e+03 | 0.102 | 0.701 | 0 | 9.86 | 8.18 | 15 |
+| dev-fix-gGPU-pCPU-a2 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 13.8 |  | 1.77 | 68.4 | 24 | nan | 14.3 | 0.0835 | 1.22e+04 | 0.12 | 1.03 | 0 | 16.2 | 17.4 | 25.4 |
+| dev-fix-gGPU-pCPU-a4 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 19.9 |  | 1.76 | 68.4 | 24 | nan | 28.9 | 0.0845 | 1.26e+04 | 0.12 | 1.06 | 0 | 30.7 | 31.4 | 43.7 |
+| dev-fix-gGPU-pGPU-a1 | pipeline | 0.688 | 0.125 | 0.812 | nan |  | 0 | 3.2 |  | 1.54 | 73.3 | 16 | nan | 0.919 | 0.0733 | 7.28e+03 | 0.388 | 0.636 | 0 | 2.54 | 2.36 | 3.54 |
+| dev-fix-gGPU-pGPU-a2 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 5.99 |  | 3.4 | 68.4 | 24 | nan | 1.87 | 0.0735 | 1.24e+04 | 0.366 | 2.75 | 0 | 5.34 | 5.56 | 7.04 |
+| dev-fix-gGPU-pGPU-a4 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 12.4 |  | 8.16 | 68.4 | 24 | nan | 2.19 | 0.0716 | 1.28e+04 | 0.364 | 7.48 | 0 | 10.4 | 10.2 | 14.8 |
+| dev-fix-gGPU-pNPU-a1 | pipeline | 0.688 | 0.125 | 0.812 | nan |  | 0 | 11.7 |  | 1.55 | 73.3 | 16 | nan | 12.2 | 0.0719 | 7.29e+03 | 0.0732 | 0.648 | 0 | 13.8 | 13.2 | 18 |
+| dev-fix-gGPU-pNPU-a2 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 21.3 |  | 2.18 | 68.4 | 24 | nan | 21.7 | 0.0731 | 1.25e+04 | 0.0819 | 0.854 | 0 | 23.9 | 23.8 | 30.3 |
+| dev-fix-gGPU-pNPU-a4 | pipeline | 0.708 | 0.125 | 0.833 | nan |  | 0 | 33.7 |  | 2.18 | 68.4 | 24 | nan | 44 | 0.073 | 1.29e+04 | 0.0817 | 0.855 | 0 | 46.3 | 48.2 | 55.9 |
+

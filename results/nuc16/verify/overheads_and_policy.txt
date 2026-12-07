@@ -1,0 +1,56 @@
+== 2. overhead breakdown (warm, ok): client latency vs server compute
+  nuc-cpu-ground-125k          n=19/19 lat   2.97 gen   2.97 ttft  2.43 tpot   33.3ms overhead    3.9ms ( 0.1%) preproc  45.4ms in   239 out  19
+  nuc-cpu-ground-250k          n=19/19 lat   5.44 gen   5.43 ttft  4.75 tpot   34.0ms overhead    5.2ms ( 0.1%) preproc  55.7ms in   396 out  21
+  nuc-cpu-ground-500k          n=19/19 lat  11.04 gen  11.03 ttft 10.31 tpot   35.0ms overhead    8.2ms ( 0.1%) preproc  65.8ms in   719 out  23
+  nuc-cpu-planner-ctx2000      (no server timings in 19 recs)
+  nuc-cpu-planner-ctx4000      (no server timings in 19 recs)
+  nuc-cpu-planner-ctx500       (no server timings in 19 recs)
+  nuc-gpu-ground-125k          n=99/99 lat   0.73 gen   0.72 ttft  0.23 tpot   25.0ms overhead    3.5ms ( 0.5%) preproc  43.4ms in   235 out  20
+  nuc-gpu-ground-250k          n=99/99 lat   1.09 gen   1.09 ttft  0.58 tpot   25.3ms overhead    4.9ms ( 0.4%) preproc  51.4ms in   394 out  21
+  nuc-gpu-ground-500k          n=99/99 lat   2.30 gen   2.29 ttft  1.77 tpot   25.9ms overhead    7.7ms ( 0.3%) preproc  61.5ms in   726 out  22
+  nuc-gpu-planner-ctx2000      (no server timings in 19 recs)
+  nuc-gpu-planner-ctx4000      (no server timings in 19 recs)
+  nuc-gpu-planner-ctx500       (no server timings in 19 recs)
+  nuc-npu-planner-ctx2000      (no server timings in 19 recs)
+  nuc-npu-planner-ctx4000      (no server timings in 19 recs)
+  nuc-npu-planner-ctx500       (no server timings in 19 recs)
+
+== 3. phase2: policy overhead, placements, quality
+  dev-fix-gCPU-pCPU-a1           policy  28.5us acc 0.625 thr 0.062 {'P@CPU/G@CPU': 16}
+  dev-fix-gCPU-pGPU-a1           policy  29.9us acc 0.625 thr 0.113 {'P@GPU/G@CPU': 16}
+  dev-fix-gCPU-pNPU-a1           policy  28.8us acc 0.625 thr 0.050 {'P@NPU/G@CPU': 16}
+  dev-fix-gGPU-pCPU-a1           policy  27.6us acc 0.688 thr 0.102 {'P@CPU/G@GPU': 16}
+  dev-fix-gGPU-pCPU-a2           policy  33.8us acc 0.708 thr 0.120 {'P@CPU/G@GPU': 24}
+  dev-fix-gGPU-pCPU-a4           policy  36.3us acc 0.708 thr 0.120 {'P@CPU/G@GPU': 24}
+  dev-fix-gGPU-pGPU-a1           policy  29.6us acc 0.688 thr 0.388 {'P@GPU/G@GPU': 16}
+  dev-fix-gGPU-pGPU-a2           policy  32.0us acc 0.708 thr 0.366 {'P@GPU/G@GPU': 24}
+  dev-fix-gGPU-pGPU-a4           policy  34.9us acc 0.708 thr 0.364 {'P@GPU/G@GPU': 24}
+  dev-fix-gGPU-pNPU-a1           policy  29.2us acc 0.688 thr 0.073 {'P@NPU/G@GPU': 16}
+  dev-fix-gGPU-pNPU-a2           policy  30.3us acc 0.708 thr 0.082 {'P@NPU/G@GPU': 24}
+  dev-fix-gGPU-pNPU-a4           policy  31.1us acc 0.708 thr 0.082 {'P@NPU/G@GPU': 24}
+  dev-policy-a1                  policy  40.4us acc 0.688 thr 0.388 {'P@GPU/G@GPU': 16}
+  dev-policy-a2                  policy  44.4us acc 0.708 thr 0.367 {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1}
+  dev-policy-a4                  policy  52.4us acc 0.625 thr 0.391 {'P@GPU/G@GPU': 17, 'P@GPU/G@CPU': 3, 'P@CPU/G@GPU': 3, 'P@CPU/G@CPU': 1}
+  new-beststatic-gGPU-pGPU-a1    policy  26.4us acc 0.500 thr 0.341 {'P@GPU/G@GPU': 16}
+  new-beststatic-gGPU-pGPU-a2    policy  33.3us acc 0.500 thr 0.350 {'P@GPU/G@GPU': 24}
+  new-beststatic-gGPU-pGPU-a4    policy  35.3us acc 0.500 thr 0.350 {'P@GPU/G@GPU': 24}
+  new-policy-a1                  policy  39.3us acc 0.500 thr 0.343 {'P@GPU/G@GPU': 16}
+  new-policy-a2                  policy  47.3us acc 0.500 thr 0.360 {'P@GPU/G@GPU': 20, 'P@GPU/G@CPU': 4}
+  new-policy-a4                  policy  51.4us acc 0.458 thr 0.376 {'P@GPU/G@GPU': 17, 'P@GPU/G@CPU': 2, 'P@CPU/G@CPU': 3, 'P@CPU/G@GPU': 2}
+
+== memory: server RSS max (MB) per profile; energy fields
+  nuc-cpu-ground-125k          rss 5660.64453125  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-cpu-ground-250k          rss 5913.92578125  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-cpu-ground-500k          rss 6322.39453125  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-cpu-planner-ctx2000      rss 3617.88671875  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-cpu-planner-ctx4000      rss 4009.09375  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-cpu-planner-ctx500       rss 3278.5390625  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-ground-125k          rss 620.359375  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-ground-250k          rss 678.1796875  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-ground-500k          rss 802.64453125  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-planner-ctx2000      rss 562.8515625  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-planner-ctx4000      rss 564.62109375  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-gpu-planner-ctx500       rss 561.25390625  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-npu-planner-ctx2000      rss 920.75  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-npu-planner-ctx4000      rss 1185.07421875  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']
+  nuc-npu-planner-ctx500       rss 919.69921875  cpu_energy None keys=['cpu_energy_j', 'cpu_util_max', 'cpu_util_mean', 'duration_s', 'gpu_energy_j', 'gpu_mem_max_mb']

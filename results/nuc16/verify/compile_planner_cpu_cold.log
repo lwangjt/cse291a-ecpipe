@@ -1,0 +1,2 @@
+[ov_server] loaded /data/models/qwen25_1_5b_ov_int8 on CPU in 1.2s
+[ov_server] listening on http://127.0.0.1:8031

@@ -1,0 +1,1 @@
+{"data": [{"model": "../models/qwen25vl_3b_int4", "device": "GPU", "vlm": true, "load_s": 4.771, "config": {"CACHE_DIR": "../.cache/ov_compile_test/ground_gpu"}, "openvino": "2026.3.1-22476-759c5a6ab8c-releases/2026/3", "genai": "2026.3.1.0-3290-56d9685302d"}]}

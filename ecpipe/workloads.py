@@ -13,6 +13,10 @@ PROMPTS = {
         "Output format (exactly): click(start_box='(x,y)')\n"
         "Element: {instruction}"
     ),
+    "qwen_bbox": (
+        "Locate the UI element described below in the screenshot and output its bbox coordinates in JSON format.\n"
+        "Element: {instruction}"
+    ),
 }
 
 _NUM = r"(-?\d+(?:\.\d+)?)"

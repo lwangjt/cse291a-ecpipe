@@ -1,0 +1,2 @@
+[ov_server] loaded ../models/qwen25vl_3b_int4 on GPU in 4.0s
+[ov_server] listening on http://127.0.0.1:8011

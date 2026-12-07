@@ -1,0 +1,1 @@
+{"data": [{"model": "/data/models/qwen25_1_5b_ov_int8", "device": "NPU", "vlm": false, "load_s": 1.652, "config": {"CACHE_DIR": "../.cache/ov_compile_test/planner_npu", "MAX_PROMPT_LEN": "5120", "MIN_RESPONSE_LEN": "64"}, "openvino": "2026.3.1-22476-759c5a6ab8c-releases/2026/3", "genai": "2026.3.1.0-3290-56d9685302d"}]}

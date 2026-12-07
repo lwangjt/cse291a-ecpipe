@@ -1,0 +1,20 @@
+== counters available: npu_busy=yes gpu_idle=yes (2 GTs)
+server       ok   wall_s npu_busy_s gpu_busy_s server_cpu_s
+ground_gpu   T      1.07       0.00       1.00         1.01
+ground_cpu   T      3.32       0.00       0.00        12.09
+planner_cpu  T      1.05       0.00       0.00         4.11
+planner_gpu  T      0.82       0.00       0.82         0.83
+planner_npu  T     21.48      21.17       0.02         0.96
+
+== total RSS of the 5 resident servers: 12.3 GiB
+== free -m with all 5 models resident:
+               total        used        free      shared  buff/cache   available
+Mem:           95831       23281        4027        4012       73471       72550
+Swap:           8191        1155        7036
+
+== model load/compile times from the profile runs (s):
+   server_ground_cpu.json       CPU  load_s=2.068
+   server_ground_gpu.json       GPU  load_s=4.02
+   server_planner_cpu.json      CPU  load_s=0.771
+   server_planner_gpu.json      GPU  load_s=2.043
+   server_planner_npu.json      NPU  load_s=2.786
