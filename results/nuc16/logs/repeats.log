@@ -1,0 +1,16 @@
+[rep-dev-static-a2-s1] 24/24 steps ok, wall 59.2s, 0.405 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-dev-static-a2-s1__pipeline
+[rep-dev-policy-a2-s1] 24/24 steps ok, wall 58.7s, 0.409 steps/s, placements {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1} -> results/nuc16/repeats/rep-dev-policy-a2-s1__pipeline
+[rep-dev-static-a4-s1] 24/24 steps ok, wall 59.1s, 0.406 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-dev-static-a4-s1__pipeline
+[rep-dev-policy-a4-s1] 24/24 steps ok, wall 55.7s, 0.431 steps/s, placements {'P@GPU/G@CPU': 3, 'P@GPU/G@GPU': 19, 'P@CPU/G@GPU': 1, 'P@CPU/G@CPU': 1} -> results/nuc16/repeats/rep-dev-policy-a4-s1__pipeline
+[rep-new-static-a2-s1] 24/24 steps ok, wall 66.8s, 0.359 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-new-static-a2-s1__pipeline
+[rep-new-policy-a2-s1] 24/24 steps ok, wall 64.1s, 0.374 steps/s, placements {'P@GPU/G@GPU': 18, 'P@GPU/G@CPU': 6} -> results/nuc16/repeats/rep-new-policy-a2-s1__pipeline
+[rep-new-static-a4-s1] 24/24 steps ok, wall 66.3s, 0.362 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-new-static-a4-s1__pipeline
+[rep-new-policy-a4-s1] 24/24 steps ok, wall 62.1s, 0.387 steps/s, placements {'P@GPU/G@CPU': 4, 'P@GPU/G@GPU': 15, 'P@CPU/G@CPU': 1, 'P@CPU/G@GPU': 4} -> results/nuc16/repeats/rep-new-policy-a4-s1__pipeline
+[rep-dev-static-a2-s2] 24/24 steps ok, wall 64.5s, 0.372 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-dev-static-a2-s2__pipeline
+[rep-dev-policy-a2-s2] 24/24 steps ok, wall 64.3s, 0.373 steps/s, placements {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1} -> results/nuc16/repeats/rep-dev-policy-a2-s2__pipeline
+[rep-dev-static-a4-s2] 24/24 steps ok, wall 64.2s, 0.374 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-dev-static-a4-s2__pipeline
+[rep-dev-policy-a4-s2] 24/24 steps ok, wall 60.2s, 0.398 steps/s, placements {'P@CPU/G@GPU': 2, 'P@GPU/G@GPU': 18, 'P@GPU/G@CPU': 2, 'P@CPU/G@CPU': 2} -> results/nuc16/repeats/rep-dev-policy-a4-s2__pipeline
+[rep-new-static-a2-s2] 24/24 steps ok, wall 66.9s, 0.359 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-new-static-a2-s2__pipeline
+[rep-new-policy-a2-s2] 24/24 steps ok, wall 65.0s, 0.369 steps/s, placements {'P@GPU/G@GPU': 19, 'P@GPU/G@CPU': 5} -> results/nuc16/repeats/rep-new-policy-a2-s2__pipeline
+[rep-new-static-a4-s2] 24/24 steps ok, wall 67.4s, 0.356 steps/s, placements {'P@GPU/G@GPU': 24} -> results/nuc16/repeats/rep-new-static-a4-s2__pipeline
+[rep-new-policy-a4-s2] 24/24 steps ok, wall 63.7s, 0.377 steps/s, placements {'P@GPU/G@CPU': 5, 'P@GPU/G@GPU': 18, 'P@CPU/G@CPU': 1} -> results/nuc16/repeats/rep-new-policy-a4-s2__pipeline

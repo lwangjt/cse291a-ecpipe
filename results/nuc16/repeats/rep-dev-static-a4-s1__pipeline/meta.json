@@ -1,0 +1,62 @@
+{
+ "args": {
+  "mix": "dev",
+  "agents": 4,
+  "steps": 24,
+  "policy": "fixed",
+  "ground_device": "GPU",
+  "planner_device": "GPU",
+  "table": "results/nuc16/profile_table.json",
+  "label": "rep-dev-static-a4-s1",
+  "data_root": "data",
+  "seed": 1,
+  "server_pid": [
+   848568,
+   848418,
+   848655,
+   848698,
+   848771
+  ],
+  "out_dir": "results/nuc16/repeats"
+ },
+ "mix": {
+  "data": "data/dev.jsonl",
+  "pixels": [
+   250000,
+   500000
+  ],
+  "ctx": [
+   500,
+   2000,
+   4000
+  ]
+ },
+ "env": {
+  "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "cpu": "Intel(R) Core(TM) Ultra 7 356H",
+  "logical_cores": 16,
+  "ram_gb": 93.6,
+  "gpu": "",
+  "git_rev": "d743b7c",
+  "hostname": "wuklab-NUC16"
+ },
+ "monitor": {
+  "duration_s": 59.097347021102905,
+  "cpu_util_mean": 19.36495327102804,
+  "cpu_util_max": 33.3,
+  "gpu_util_mean": null,
+  "gpu_power_mean_w": null,
+  "gpu_mem_max_mb": null,
+  "server_rss_max_mb": 7037.046875,
+  "cpu_energy_j": null,
+  "gpu_energy_j": null,
+  "n_samples": 214
+ },
+ "wall_s": 59.09615915454924,
+ "n_requests": 24,
+ "throughput_rps": 0.40611776371514785,
+ "placement_counts": {
+  "P@GPU/G@GPU": 24
+ }
+}
