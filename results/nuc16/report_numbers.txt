@@ -1,0 +1,73 @@
+== 1. prompt-cache check (planner, median warm latency, s)
+  nuc-cpu-planner-ctx2000      pass0   6.40  pass1   6.38
+  nuc-cpu-planner-ctx4000      pass0  13.11  pass1  13.16
+  nuc-cpu-planner-ctx500       pass0   2.37  pass1   2.36
+  nuc-gpu-planner-ctx2000      pass0   1.27  pass1   1.27
+  nuc-gpu-planner-ctx4000      pass0   1.74  pass1   1.76
+  nuc-gpu-planner-ctx500       pass0   1.09  pass1   1.07
+  nuc-npu-planner-ctx2000      pass0  22.08  pass1  22.09
+  nuc-npu-planner-ctx4000      pass0  22.94  pass1  23.43
+  nuc-npu-planner-ctx500       pass0  24.21  pass1  22.75
+
+== 2. overhead breakdown (warm, median): latency = server generation + queue + transfer/serialization
+  nuc-cpu-ground-125k          latency   2.97s  server   2.97s  transfer   3.9ms (0.1%)  preprocess  45.4ms
+  nuc-cpu-ground-250k          latency   5.44s  server   5.43s  transfer   5.2ms (0.1%)  preprocess  55.7ms
+  nuc-cpu-ground-500k          latency  11.04s  server  11.03s  transfer   8.2ms (0.1%)  preprocess  65.8ms
+  nuc-cpu-planner-ctx2000      (server did not report generation time)
+  nuc-cpu-planner-ctx4000      (server did not report generation time)
+  nuc-cpu-planner-ctx500       (server did not report generation time)
+  nuc-gpu-ground-125k          latency   0.73s  server   0.72s  transfer   3.5ms (0.5%)  preprocess  43.4ms
+  nuc-gpu-ground-250k          latency   1.09s  server   1.09s  transfer   4.9ms (0.4%)  preprocess  51.4ms
+  nuc-gpu-ground-500k          latency   2.30s  server   2.29s  transfer   7.7ms (0.3%)  preprocess  61.5ms
+  nuc-gpu-planner-ctx2000      (server did not report generation time)
+  nuc-gpu-planner-ctx4000      (server did not report generation time)
+  nuc-gpu-planner-ctx500       (server did not report generation time)
+  nuc-npu-planner-ctx2000      (server did not report generation time)
+  nuc-npu-planner-ctx4000      (server did not report generation time)
+  nuc-npu-planner-ctx500       (server did not report generation time)
+
+== 3. routing overhead and placement choices
+  dev-fix-gCPU-pCPU-a1              28.5us  {'P@CPU/G@CPU': 16}
+  dev-fix-gCPU-pGPU-a1              29.9us  {'P@GPU/G@CPU': 16}
+  dev-fix-gCPU-pNPU-a1              28.8us  {'P@NPU/G@CPU': 16}
+  dev-fix-gGPU-pCPU-a1              27.6us  {'P@CPU/G@GPU': 16}
+  dev-fix-gGPU-pCPU-a2              33.8us  {'P@CPU/G@GPU': 24}
+  dev-fix-gGPU-pCPU-a4              36.3us  {'P@CPU/G@GPU': 24}
+  dev-fix-gGPU-pGPU-a1              29.6us  {'P@GPU/G@GPU': 16}
+  dev-fix-gGPU-pGPU-a2              32.0us  {'P@GPU/G@GPU': 24}
+  dev-fix-gGPU-pGPU-a4              34.9us  {'P@GPU/G@GPU': 24}
+  dev-fix-gGPU-pNPU-a1              29.2us  {'P@NPU/G@GPU': 16}
+  dev-fix-gGPU-pNPU-a2              30.3us  {'P@NPU/G@GPU': 24}
+  dev-fix-gGPU-pNPU-a4              31.1us  {'P@NPU/G@GPU': 24}
+  dev-policy-a1                     40.4us  {'P@GPU/G@GPU': 16}
+  dev-policy-a2                     44.4us  {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1}
+  dev-policy-a4                     52.4us  {'P@GPU/G@GPU': 17, 'P@GPU/G@CPU': 3, 'P@CPU/G@GPU': 3, 'P@CPU/G@CPU': 1}
+  new-beststatic-gGPU-pGPU-a1       26.4us  {'P@GPU/G@GPU': 16}
+  new-beststatic-gGPU-pGPU-a2       33.3us  {'P@GPU/G@GPU': 24}
+  new-beststatic-gGPU-pGPU-a4       35.3us  {'P@GPU/G@GPU': 24}
+  new-policy-a1                     39.3us  {'P@GPU/G@GPU': 16}
+  new-policy-a2                     47.3us  {'P@GPU/G@GPU': 20, 'P@GPU/G@CPU': 4}
+  new-policy-a4                     51.4us  {'P@GPU/G@GPU': 17, 'P@GPU/G@CPU': 2, 'P@CPU/G@CPU': 3, 'P@CPU/G@GPU': 2}
+  rep-dev-policy-a2-s1              45.3us  {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1}
+  rep-dev-policy-a2-s2              44.3us  {'P@GPU/G@GPU': 23, 'P@CPU/G@GPU': 1}
+  rep-dev-policy-a4-s1              49.6us  {'P@GPU/G@CPU': 3, 'P@GPU/G@GPU': 19, 'P@CPU/G@GPU': 1, 'P@CPU/G@CPU': 1}
+  rep-dev-policy-a4-s2              53.4us  {'P@CPU/G@GPU': 2, 'P@GPU/G@GPU': 18, 'P@GPU/G@CPU': 2, 'P@CPU/G@CPU': 2}
+  rep-dev-static-a2-s1              33.0us  {'P@GPU/G@GPU': 24}
+  rep-dev-static-a2-s2              31.7us  {'P@GPU/G@GPU': 24}
+  rep-dev-static-a4-s1              35.0us  {'P@GPU/G@GPU': 24}
+  rep-dev-static-a4-s2              34.2us  {'P@GPU/G@GPU': 24}
+  rep-new-policy-a2-s1              45.7us  {'P@GPU/G@GPU': 18, 'P@GPU/G@CPU': 6}
+  rep-new-policy-a2-s2              47.4us  {'P@GPU/G@GPU': 19, 'P@GPU/G@CPU': 5}
+  rep-new-policy-a4-s1              56.1us  {'P@GPU/G@CPU': 4, 'P@GPU/G@GPU': 15, 'P@CPU/G@CPU': 1, 'P@CPU/G@GPU': 4}
+  rep-new-policy-a4-s2              49.3us  {'P@GPU/G@CPU': 5, 'P@GPU/G@GPU': 18, 'P@CPU/G@CPU': 1}
+  rep-new-static-a2-s1              32.2us  {'P@GPU/G@GPU': 24}
+  rep-new-static-a2-s2              31.8us  {'P@GPU/G@GPU': 24}
+  rep-new-static-a4-s1              34.9us  {'P@GPU/G@GPU': 24}
+  rep-new-static-a4-s2              33.3us  {'P@GPU/G@GPU': 24}
+
+== 4. policy vs best static (all-GPU), paired by seed
+  mix  A | thr static  thr policy  gain%      | p50 static  p50 policy  change%    | acc static/policy
+  dev  2 |      0.381       0.383   +0.6+-0.2 |       5.13        5.10   -0.6+-0.8 | 0.694/0.694
+  dev  4 |      0.381       0.407   +6.7+-0.7 |       9.97        9.02   -9.8+-6.6 | 0.694/0.667
+  new  2 |      0.356       0.368   +3.3+-0.8 |       5.41        5.55   +2.7+-6.8 | 0.583/0.569
+  new  4 |      0.356       0.380   +6.7+-0.7 |      10.34        9.82   -4.8+-6.9 | 0.583/0.569

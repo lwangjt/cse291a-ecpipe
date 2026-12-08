@@ -1,0 +1,253 @@
+\documentclass[10pt,twocolumn,letterpaper]{article}
+% 10 pt on 12 pt leading (article default), Times, 7in x 9in text block, numbered pages
+\usepackage[letterpaper,textwidth=7in,textheight=9in,columnsep=0.25in,centering]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\captionsetup{font=small,skip=3pt}
+\setlist{nosep,leftmargin=1.2em}
+\titleformat{\section}{\normalfont\bfseries\normalsize}{\thesection.}{0.5em}{\MakeUppercase}
+\titleformat{\subsection}{\normalfont\bfseries\small}{\thesubsection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\floatsep}{6pt}
+\setlength{\dbltextfloatsep}{8pt}
+\pagestyle{plain}
+
+\title{\vspace{-1.5em}\Large\bfseries CPU/GPU/NPU-Aware Placement of a Computer-Use Agent Pipeline on an Edge Machine}
+\author{[Team member names]\\ \normalsize CSE 291A, Fall 2026 \quad Team 05}
+\date{\vspace{-2em}}
+
+\begin{document}
+\maketitle
+\sloppy
+
+\noindent\textbf{ABSTRACT}\enspace A computer-use agent repeats a two-stage step: a language model plans the next action, and a vision-language model grounds that action to click coordinates on a screenshot. We study where each stage should run on an edge machine with a CPU, an integrated GPU and an NPU, and when that choice should change. On an ASUS NUC 16 Pro (Intel Core Ultra 7 356H), we serve both stages with OpenVINO GenAI behind an OpenAI-compatible server, profile them on every device, and verify placement with hardware counters. The integrated GPU is the fastest device for both stages; the CPU is competitive only for short inputs; the NPU runs the planner but decodes at about 2 tokens/s and cannot run the grounding model. Using the measured profiles, we build a lookup-table policy that routes each stage to the device with the lowest predicted finish time, given its queue. It matches the best static placement (all-GPU) at low load and raises throughput by 6.7\% $\pm$ 0.7\% with four concurrent agents on both a development and a held-out workload mix, at a cost of 40--52\,$\mu$s per decision and a small drop in accuracy.
+
+\section{Introduction}
+Edge computer-use agents operate a graphical interface on the user's own machine, which keeps screenshots private and avoids network round trips. Each agent step runs two models: a \emph{planner} that reads the task and history and decides the next action, and a \emph{grounding} model that maps the action and a screenshot to a click. Modern laptop chips put three very different processors on one die: CPU cores, an integrated GPU and a neural processing unit (NPU). The stages differ in input shape (long text context versus image tokens), in the balance between prefill and decode, and in runtime support. It is therefore not obvious which device each stage should use, or whether the best choice changes with input size and load.
+
+The project asks: \emph{which execution device should each stage use, and when should that choice change with workload or load?} We make four contributions:
+\begin{itemize}
+\item A profiling harness that serves any OpenVINO model on a chosen device behind the same streaming API, so measurement code is identical across devices.
+\item A support matrix and per-device performance profiles of both stages, with placement verified by NPU, GPU and CPU counters and with the causes of device differences identified.
+\item A profile-driven placement policy that uses predicted stage duration, input size, device queue state and resident models.
+\item An evaluation against all fixed placements and the best static configuration selected on development workloads, on a held-out workload mix and under concurrent load, including negative results.
+\end{itemize}
+
+\section{Background and Related Work}
+\textbf{GUI agents.} ScreenSpot [1] measures GUI grounding: given a screenshot and an instruction, predict a point inside the target element. Qwen2.5-VL [2] and UI-TARS [3] are open vision-language models that perform this task; OSWorld [4] evaluates full agents. These works report accuracy; we focus on the cost of an agent step on edge hardware.
+
+\textbf{Placement across devices.} MAUI [5] decides at run time whether to offload mobile code to a server, and Neurosurgeon [6] partitions DNNs between a mobile device and the cloud using per-layer latency and energy models. For LLM serving, DistServe [7] and Splitwise [8] place the prefill and decode phases on different GPUs or machines because their compute profiles differ. On-device NPU inference for LLMs is an active area; llm.npu [9] shows that NPUs need careful handling of static shapes and unsupported operators. Our work applies the same idea, profile first and then place, to two heterogeneous model stages sharing one edge chip, and adds queue state because several agents may run concurrently.
+
+\textbf{Runtimes.} OpenVINO GenAI [10] runs LLMs and VLMs on Intel CPU, GPU and NPU from the same model files; on the NPU, models are compiled with static shapes bounded by \texttt{MAX\_PROMPT\_LEN}. llama.cpp [11] supports CPU and GPU but not this NPU.
+
+\section{System Design}
+\subsection{Pipeline}
+One agent step has three stages: \emph{preprocess} resizes the screenshot to a pixel budget (always on the CPU); \emph{planner} receives a synthetic history of fixed length (500, 2{,}000 or 4{,}000 tokens) plus the goal and writes the next action (up to 48 tokens); \emph{grounding} receives the screenshot and the ground-truth instruction and outputs a click (up to 64 tokens). Grounding uses the gold instruction so that cost is not mixed with planner quality. A click is correct if it falls inside the target box; box outputs are scored by their center.
+
+\subsection{Device servers}
+Each (model, device) pair runs in its own process, \texttt{ov\_server.py}, which wraps an OpenVINO GenAI pipeline in an OpenAI-compatible streaming endpoint. It records model load and compile time, streams tokens as they are produced so the client can measure time to first token (TTFT), and returns server-side queue time and generation time. Each server handles one request at a time, so concurrent requests queue exactly as they would on one busy device. For the placement study, all five servers stay resident (grounding on GPU and CPU; planner on CPU, GPU and NPU), so a placement change never pays a model load.
+
+\subsection{Harness}
+The harness (\texttt{ecpipe}) was built in Phase 1 and kept unchanged. A stage benchmark sends a sweep of inputs to one server; a multi-agent runner runs $K$ agents concurrently, each taking the next step from a shared workload. Every run stores all settings and per-request records (latency, TTFT, decode rate, server timings, chosen devices, correctness) and samples process memory and CPU utilization.
+
+\subsection{Placement policy}
+The policy is a lookup table built from the profiles: for each stage and device it stores the warm median latency at each measured input size (pixels for grounding, context tokens for the planner) and interpolates linearly between them. A device whose profile run failed, or an input larger than the largest size that worked, is treated as unsupported. Before each stage, the router computes for every supported device $d$
+\[t_{\mathrm{finish}}(d) = Q_d + \hat{t}(\mathit{stage}, d, x),\]
+where $Q_d$ is the predicted work already queued on device $d$ and $\hat{t}$ is the table prediction for input size $x$. It picks the minimum, adds the prediction to that device's queue estimate, and removes it when the request returns. The queue is kept per \emph{physical} device, so planner and grounding requests on the GPU see each other. Transfer cost is not modeled, because Section~5.4 shows it is below 0.5\% of a request. The baseline \emph{fixed} placements use the same router with the device pinned.
+
+\section{Profiling Results (Phase 1 on the Edge Machine)}
+\subsection{Setup}
+We use the ASUS NUC 16 Pro lab machine: Intel Core Ultra 7 356H (4 P-cores, 8 E-cores, 4 low-power E-cores, no SMT), Xe3 integrated GPU, Intel NPU 5, 96\,GB DDR5-5600 shared by all three, Ubuntu 24.04 with kernel 6.17, OpenVINO and OpenVINO GenAI 2026.3.1. Grounding uses Qwen2.5-VL-3B-Instruct with INT4 language weights and INT8 vision weights. The planner uses Qwen2.5-1.5B-Instruct in INT8. For each stage the same model file runs on every device, so model and precision are matched. ScreenSpot is split once into 381 dev and 891 eval samples (the same split and hashes as Phase 1). Grounding benchmarks use 50 dev samples $\times$ 2 passes on the GPU and 20 on the CPU; planner benchmarks use 10 prompts $\times$ 2 passes. We report the first request separately and summarize warm requests. Prompt caching is not an issue: repeated prompts in pass 2 take the same time as in pass 1 on every device.
+
+\begin{table}[t]
+\centering\footnotesize\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lccc}
+\toprule
+Model (format) & CPU & GPU & NPU \\
+\midrule
+Planner 1.5B (INT8) & ok & ok & ok$^a$ \\
+Planner 0.5B (INT8) & -- & -- & ok \\
+Planner 3B (INT8) & ok & ok & runtime error$^b$ \\
+Planner 3B (INT4) & ok & ok & compile error$^c$ \\
+VLM 3B (INT4 per-ch.) & runs & acc.\ 0.15--0.20 & fails$^d$ \\
+VLM 3B (INT4 group) & ok & ok & not tried$^e$ \\
+\bottomrule
+\end{tabular}
+\caption{Support matrix. $^a$Needs \texttt{MAX\_PROMPT\_LEN}=5120 for 4k contexts. $^b$\texttt{zeFenceHostSynchronize} error during inference. $^c$NPU compiler pass failure (duplicated names). $^d$Prompt exceeds the 1{,}024-token limit at 1280$\times$720; with a larger limit or a 640$\times$360 image it compiles but fails at run time (\texttt{zeMemAllocHost}). $^e$The NPU path requires per-channel symmetric weights, which break grounding (row above).}
+\end{table}
+
+\subsection{Support matrix}
+Table~1 summarizes what runs where. The NPU runs small planner models but not the 3B planner, in either INT8 or INT4, and it does not run the grounding model in any configuration we tried. The NPU-friendly export of the grounding model (INT4 with one scale per output channel) does run on the CPU and GPU, but on the GPU its outputs degenerate into repeated numbers and empty boxes, dropping accuracy from 0.74 to 0.15--0.20. With a standard group-wise INT4 export, accuracy returns to 0.70--0.75. This is a format change, so we report it separately: it shows that the quantization needed by the NPU costs grounding quality, not only that the NPU fails.
+
+\subsection{Device profiles}
+Figure~1 and Table~2 show the warm profiles. The GPU is the fastest device for both stages at every input size: 4.1--5.0$\times$ faster than the CPU for grounding and 2.2--7.5$\times$ for the planner. Accuracy depends on the pixel budget (0.52 at 125k to 0.74 at 500k pixels on the GPU) and is similar on both devices. The NPU planner takes 22--24\,s regardless of context length. Where two passes were run, pass-to-pass standard deviation is below 0.13\,s.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_profiles.pdf}
+\caption{Warm median latency per device. (a) Grounding versus screenshot pixel budget, with accuracy labels; the NPU cannot run this model. (b) Planner versus context length (log scale). The GPU is fastest everywhere; the NPU planner is flat at about 22--24\,s.}
+\end{figure*}
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{llrrrr}
+\toprule
+Stage, input & Dev. & p50 (s) & TTFT (s) & tok/s & RSS (GB) \\
+\midrule
+\multirow{2}{*}{Ground, 125k px} & CPU & 2.97 & 2.51 & 34.0 & 5.7 \\
+ & GPU & 0.73 & 0.29 & 45.0 & 0.6 \\
+\multirow{2}{*}{Ground, 500k px} & CPU & 11.04 & 10.40 & 31.6 & 6.3 \\
+ & GPU & 2.30 & 1.83 & 42.8 & 0.8 \\
+\midrule
+\multirow{3}{*}{Planner, 500 tok} & CPU & 2.37 & 1.28 & 38.3 & 3.3 \\
+ & GPU & 1.09 & 0.13 & 47.7 & 0.6 \\
+ & NPU & 24.21 & 1.87 & 2.1 & 0.9 \\
+\multirow{3}{*}{Planner, 4000 tok} & CPU & 13.16 & 12.12 & 31.3 & 4.0 \\
+ & GPU & 1.75 & 0.82 & 42.2 & 0.6 \\
+ & NPU & 22.94 & 4.94 & 2.1 & 1.2 \\
+\bottomrule
+\end{tabular}
+\caption{Warm medians: latency, time to first token (prefill), decode rate and server memory. Grounding inputs are 235--239 tokens at 125k and 719--726 at 500k pixels.}
+\end{table}
+
+\subsection{Causes of device differences}
+Splitting latency into prefill (TTFT) and decode explains most of the differences.
+
+\textbf{CPU loses on prefill, not decode.} CPU decode is close to GPU decode (31--38 versus 42--48 tokens/s), because decode is limited by memory bandwidth and both devices share the same DDR5. Prefill is compute-bound, and there the CPU is 5.7$\times$ slower for 500k-pixel grounding (10.4 versus 1.8\,s) and 15$\times$ slower for a 4k-token planner prompt. In addition, OpenVINO uses only about four cores on this hybrid CPU: CPU servers average 33\% utilization of 16 cores, and during one verification request a CPU server used 3.7 CPU-seconds per second of wall time. This matches OpenVINO's default of placing latency-oriented inference on the performance cores.
+
+\textbf{NPU loses on decode.} The NPU prefill is acceptable (1.9--4.9\,s), but it decodes only 2.1 tokens/s at every context length, so 48 output tokens take about 22\,s. The NPU compiles the model with static shapes sized for \texttt{MAX\_PROMPT\_LEN}; with the 5{,}120-token limit needed for 4k contexts, every decode step works over the full static cache. In an earlier test with the default 1{,}024-token limit, the same model generated 32 tokens in 4.75\,s including prefill, roughly three times faster. Output length, not prompt length, therefore dominates NPU cost in our setting.
+
+\subsection{Overheads, memory, compilation and energy}
+\textbf{Transfer.} For grounding, client latency minus server generation time is 3.5--8.2\,ms (at most 0.5\% of the request), and image preprocessing takes 43--66\,ms. Data movement is negligible because CPU, GPU and NPU share memory and the payload is one compressed image. (Planner servers did not report server-side timings because of a bug in our server, so this split is only available for grounding.)
+
+\textbf{Memory.} Server memory is 3.3--6.3\,GB for CPU servers and 0.6--1.2\,GB for GPU and NPU servers. Device allocations of the GPU and NPU do not appear in process memory, so we also report the system total: with all five models resident, servers use 12.3\,GiB and the system 23.3\,GB of 96\,GB. Keeping every model resident is therefore affordable on this machine.
+
+\textbf{Compilation.} With a fresh compile cache versus a reused one, load time is 1.2 versus 1.2\,s for the CPU planner (no compilation), 2.3 versus 0.7\,s for the GPU planner, 3.2 versus 1.7\,s for the NPU planner, and 4.8 versus 1.3\,s for GPU grounding. The very first NPU compile on the machine took 21\,s, which suggests the NPU driver keeps its own cache in addition to OpenVINO's. The first request after a model load is 0.1--0.4\,s slower than warm requests in most runs, and 2.3\,s slower for the first CPU grounding request.
+
+\textbf{Energy.} The account could not read the Intel RAPL counters, so we have no reliable energy measurement and report none.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_placement.pdf}
+\caption{(a) Throughput of fixed placements and the policy on the dev mix (seed 0). (b) Throughput gain of the policy over the best static placement, paired by seed, mean $\pm$ standard deviation over three seeds.}
+\end{figure*}
+
+\subsection{Where computation actually runs}
+We do not rely on the device flag alone. For one request per resident server, we read the NPU busy-time counter, the idle residency of each GPU engine, and the server's CPU time (Table~3). Each server's work appears only on its own device: the NPU planner kept the NPU busy for 21.2 of 21.5\,s with no GPU activity; GPU servers kept the render engine busy for the whole request with about one CPU core feeding it; CPU servers used 3.6--3.9 CPU-seconds per second. We found no silent fallback.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Server & Wall (s) & NPU busy & GPU busy & Server CPU \\
+\midrule
+Grounding GPU & 1.07 & 0.00 & 1.00 & 1.01 \\
+Grounding CPU & 3.32 & 0.00 & 0.00 & 12.09 \\
+Planner CPU & 1.05 & 0.00 & 0.00 & 4.11 \\
+Planner GPU & 0.82 & 0.00 & 0.82 & 0.83 \\
+Planner NPU & 21.48 & 21.17 & 0.02 & 0.96 \\
+\bottomrule
+\end{tabular}
+\caption{Placement verification for one request per server (seconds). Counters: NPU busy time, GPU render-engine busy time, CPU time of the server process.}
+\end{table}
+
+\section{Placement Results (Phase 2)}
+\subsection{Fixed placements}
+Table~4 runs all six fixed placements on the dev mix (pixel budget drawn from \{250k, 500k\}, planner context from \{500, 2k, 4k\}). With one agent, all-GPU is fastest at 2.36\,s per step, 2.8$\times$ faster than the next best. Under load, all-GPU throughput stays near 0.37 steps/s while step latency grows from 2.4 to 10.2\,s, so the GPU is saturated. Moving the planner to the CPU or NPU makes that device the bottleneck (0.12 and 0.08 steps/s). Grounding accuracy is the same for every planner device, as expected. Selected on the dev mix, the best static configuration is all-GPU at every concurrency level.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{2}{l}{Placement} & \multicolumn{3}{c}{p50 step (s) / thr.\ (steps/s)} & Acc. \\
+Ground & Plan & 1 agent & 2 agents & 4 agents & (1 ag.) \\
+\midrule
+GPU & GPU & \textbf{2.36 / .39} & \textbf{5.56 / .37} & \textbf{10.2 / .36} & 0.69 \\
+GPU & CPU & 8.18 / .10 & 17.4 / .12 & 31.4 / .12 & 0.69 \\
+GPU & NPU & 13.2 / .07 & 23.8 / .08 & 48.2 / .08 & 0.69 \\
+CPU & GPU & 6.70 / .11 & -- & -- & 0.63 \\
+CPU & CPU & 16.8 / .06 & -- & -- & 0.63 \\
+CPU & NPU & 18.8 / .05 & -- & -- & 0.63 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed placements on the dev mix (16 steps for 1 agent, 24 otherwise). CPU-grounding placements were not run under load because they are 3--8$\times$ slower even with one agent.}
+\end{table}
+
+
+\subsection{Policy versus best static}
+We compare the policy with the best static placement on the dev mix and on a held-out \emph{new} mix drawn from the eval split with a different input distribution (pixels from \{125k, 500k\}, contexts from \{2k, 4k\}). Each comparison is repeated with three seeds; the static and policy runs of a seed use the same workload, so we report paired differences (Figure~2b, Table~5). Seeds change the workload, and throughput varies more across seeds (0.36--0.41 steps/s) than between the two methods, which is why pairing matters.
+
+With one agent, the policy picks all-GPU for every step and ties the best static placement (2.37 versus 2.36\,s). With two agents it is about equal on the dev mix (+0.6\%) and slightly better on the new mix (+3.3\%). With four agents it raises throughput by 6.7\% $\pm$ 0.7\% on both mixes. It does this by sending about a quarter of the stages to the CPU when the GPU queue is long: in a typical four-agent run, 17 of 24 steps stay all-GPU, and the rest move grounding (3), the planner (3) or both (1) to the CPU. Median step latency improves on average (-9.8\% dev, -4.8\% new), but the spread across seeds ($\pm$7\%) is as large as the effect, and the 95th percentile on the new mix is slightly worse (16.0 versus 15.2\,s). The policy never chooses the NPU, because its predicted 22--24\,s is longer than any GPU or CPU queue we observed.
+
+\begin{table}[t]
+\centering\small\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Mix, agents & \multicolumn{2}{c}{Throughput} & Thr.\ gain & p50 change & Acc. \\
+ & static & policy & (\%) & (\%) & st. / pol. \\
+\midrule
+dev, 2 & .381 & .383 & +0.6 $\pm$ 0.2 & -0.6 $\pm$ 0.8 & .69 / .69 \\
+dev, 4 & .381 & .407 & +6.7 $\pm$ 0.7 & -9.8 $\pm$ 6.6 & .69 / .67 \\
+new, 2 & .356 & .368 & +3.3 $\pm$ 0.8 & +2.7 $\pm$ 6.8 & .58 / .57 \\
+new, 4 & .356 & .380 & +6.7 $\pm$ 0.7 & -4.8 $\pm$ 6.9 & .58 / .57 \\
+\bottomrule
+\end{tabular}
+\caption{Policy versus best static (all-GPU), mean over three seeds of 24 steps; gains are paired by seed (mean $\pm$ std).}
+\end{table}
+
+\textbf{Quality.} Accuracy drops by 0.01--0.03 when the policy moves grounding to the CPU. The CPU and GPU produce slightly different outputs for the same input (0.63 versus 0.69 accuracy for CPU and GPU grounding in Table~4). With 24 steps per run this difference is within noise, but it is a real trade-off that a policy could account for.
+
+\textbf{Overhead.} A routing decision takes 40--52\,$\mu$s, compared with 26--36\,$\mu$s of bookkeeping for a fixed placement and 1--10\,s per step. Switching devices costs no model load because all models stay resident, and the measured times include all transfer and serialization.
+
+\subsection{Negative results}
+\begin{itemize}
+\item \textbf{The NPU never helps latency or throughput here.} It cannot run the grounding model or the 3B planner, and its decode rate makes the 1.5B planner 13--22$\times$ slower than the GPU.
+\item \textbf{Dynamic placement gives no benefit at low load.} With one or two agents, the best static placement is as good as the policy.
+\item \textbf{Latency gains are not robust.} Only the throughput gain under load is consistent across seeds.
+\end{itemize}
+
+\section{Discussion and Limitations}
+The answer to the project question for this machine is: put both stages on the integrated GPU by default; when several agents compete for the GPU, move a fraction of short-input stages to the CPU; and keep the NPU for cases where GPU and CPU are both unavailable, or for short outputs with a small prompt limit. The gain from dynamic placement is limited because the GPU is much faster than the alternatives: the CPU can only absorb work whose predicted CPU time is shorter than the GPU queue.
+
+Our results have several limitations. Energy could not be measured. The planner was changed from 3B (Phase 1) to 1.5B so that the same file could run on all three devices. We did not vary output length, although the NPU result suggests it matters most there. Planner inputs are synthetic, and grounding uses ground-truth instructions. Each run has 16--24 steps, so accuracy differences of a few points are within noise. The policy is greedy and looks only at the current request; it does not model CPU-versus-GPU accuracy differences or the interference between GPU stages. Finally, the machine was shared, and other groups' jobs may have added noise, although repeated runs agree closely.
+
+\section{Experience}
+\textbf{Wrong hardware in Phase 1.} Our Phase 1 measurements ran on a cloud NVIDIA L4 and a server CPU. The feedback was that Option 2 requires an edge machine with CPU, GPU and NPU. The harness and methodology carried over, but we had to replace llama.cpp with OpenVINO to reach the NPU and redo all measurements in the last week. Writing a small OpenAI-compatible server in front of OpenVINO meant that none of the measurement code changed.
+
+\textbf{NPU bring-up took the most time.} We tried the 3B planner in two formats and the grounding model in three configurations (default prompt limit, larger limit, smaller image) before accepting that they do not run. Each failure had a different error, from a runtime fence error to a compiler pass failure to a memory allocation error. Time-boxing each attempt and recording the error as a finding, instead of continuing to tune, was essential with seven days left.
+
+\textbf{A quantization format silently broke accuracy.} The NPU-oriented export of the grounding model ran without any error but produced degenerate outputs. We first suspected the output parser and the prompt format, and only after printing raw outputs next to ground-truth boxes did we see repeated numbers and empty lists. Comparing raw outputs early would have saved time.
+
+\textbf{Shared machine logistics.} The shared disk filled up while we downloaded models; we kept working by placing models in a RAM-backed folder until the TAs freed space. Bookings were short, so we wrote every experiment as an unattended script and tested all new scripts against fake servers before each session.
+
+\textbf{What worked well.} Keeping all models resident removed reload costs from the comparison. Reading hardware counters made placement claims verifiable. Pairing static and policy runs by seed separated the method effect from workload variance. From Phase 1, we kept the habits of disabling prompt caching, using a single server slot and separating cold from warm requests.
+
+\section{Conclusion}
+On an Intel edge machine, the integrated GPU is the best device for both stages of a computer-use agent, the CPU is a useful overflow device for short inputs, and the NPU is supported only for small language models and is limited by decode speed. A simple profile-driven policy that accounts for device queues matches the best static placement at low load and improves throughput by 6.7\% under four concurrent agents, with negligible decision overhead. Code, profiles and all raw results are at \url{https://github.com/lwangjt/cse291a-ecpipe}.
+
+\small
+\section*{References}
+\begin{enumerate}[label={[\arabic*]},leftmargin=1.8em]
+\item K.~Cheng et al., ``SeeClick: Harnessing GUI grounding for advanced visual GUI agents,'' ACL, 2024.
+\item S.~Bai et al., ``Qwen2.5-VL technical report,'' arXiv:2502.13923, 2025.
+\item Y.~Qin et al., ``UI-TARS: Pioneering automated GUI interaction with native agents,'' arXiv:2501.12326, 2025.
+\item T.~Xie et al., ``OSWorld: Benchmarking multimodal agents for open-ended tasks in real computer environments,'' NeurIPS Datasets and Benchmarks, 2024.
+\item E.~Cuervo et al., ``MAUI: Making smartphones last longer with code offload,'' MobiSys, 2010.
+\item Y.~Kang et al., ``Neurosurgeon: Collaborative intelligence between the cloud and mobile edge,'' ASPLOS, 2017.
+\item Y.~Zhong et al., ``DistServe: Disaggregating prefill and decoding for goodput-optimized large language model serving,'' OSDI, 2024.
+\item P.~Patel et al., ``Splitwise: Efficient generative LLM inference using phase splitting,'' ISCA, 2024.
+\item D.~Xu et al., ``Fast on-device LLM inference with NPUs,'' ASPLOS, 2025.
+\item Intel, ``OpenVINO GenAI inference on NPU,'' OpenVINO 2026 documentation, \url{https://docs.openvino.ai}.
+\item G.~Gerganov et al., llama.cpp, \url{https://github.com/ggml-org/llama.cpp}, 2026.
+\end{enumerate}
+
+\end{document}
