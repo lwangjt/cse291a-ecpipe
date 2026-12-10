@@ -1,5 +1,7 @@
 # ecpipe — device-aware agent-pipeline harness (CSE 291A, Option 2, Phase 1)
 
+> **Phase 2 (edge machine, final):** reproduction steps, results map and known issues are in [PHASE2.md](PHASE2.md). Final report: `reports/final_report.pdf`.
+
 Question: for a GUI/computer-use agent pipeline (preprocess -> planner LLM -> grounding VLM -> act),
 where should each stage run (CPU / GPU / NPU), and what does placement cost in latency, energy,
 memory and accuracy? Phase 1 = reproducible baseline + per-stage and end-to-end measurements.
